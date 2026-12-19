@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RentOps: rental operations without double-booking</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23334e9e%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/base.css"><style>:root{--accent:#334e9e}
+.cal{overflow:auto}.cal table{font-size:12px}.cal td,.cal th{padding:4px 6px;text-align:center;white-space:nowrap}.cal td.n{text-align:left}
+.f0{background:#fee2e2;color:#991b1b}.flow{background:#fef3c7}.ffull{color:var(--muted)}
+.line{display:grid;grid-template-columns:2fr 90px auto auto;gap:8px;align-items:center;margin:4px 0}</style></head>
+<body><header class="top"><h1>RentOps</h1><span class="tag">Know what's free, what's out, and what's late.</span><span class="spacer"></span><button id="newB" class="primary">+ Booking</button></header>
+<main>
+<div class="grid g4" id="stats"></div>
+<div class="tabs noprint" id="tabs"><button data-t="today" class="on">Today</button><button data-t="bookings">Bookings</button><button data-t="calendar">Availability</button><button data-t="assets">Assets</button><button data-t="reports">Utilisation</button><button data-t="data">Data</button></div>
+<section id="today"></section><section id="bookings" class="hide"></section>
+<section id="calendar" class="hide card"><div class="row"><h2 class="auto" style="margin:0">Free units per day</h2><span></span><input type="date" id="calFrom" class="auto" style="width:auto"></div><div class="cal" id="cal"></div><p class="muted">Red: fully booked. Amber: under 20% left. Quotes do not hold stock until confirmed.</p></section>
+<section id="assets" class="hide card"><div class="row"><h2 class="auto" style="margin:0">Assets</h2><span></span><button id="addA" class="auto">+ Asset</button></div><div id="assetList"></div></section>
+<section id="reports" class="hide card"><div class="row"><h2 class="auto" style="margin:0">Utilisation</h2><span></span><input type="date" id="uFrom" class="auto" style="width:auto"><input type="date" id="uTo" class="auto" style="width:auto"></div><div id="util"></div></section>
+<section id="data" class="hide card"><h2>Settings &amp; data</h2><div class="row"><div><label>Business name</label><input id="biz"></div><div><label>Tax %</label><input id="tax" type="number" step="0.1"></div><div><label>Currency</label><input id="cur" maxlength="3"></div><button id="saveSet" class="auto primary" style="align-self:end">Save</button></div>
+<h3>Backup</h3><div class="row"><button id="exp" class="auto">Backup JSON</button><label class="btn auto">Restore<input id="restore" type="file" accept=".json" class="hide"></label><button id="assetsCsv" class="auto">Assets CSV</button><button id="sample" class="auto">Load sample data</button><button id="wipe" class="auto">Delete all</button></div></section>
+</main>
+<dialog id="bDlg" style="max-width:720px"><form method="dialog" id="bForm"><h2 id="bT">Booking</h2>
+<div class="row"><div><label>Client</label><input name="client" required></div><div><label>Phone</label><input name="phone"></div><div><label>Site / delivery address</label><input name="site"></div></div>
+<div class="row"><div><label>Start</label><input name="start" type="date" required></div><div><label>End</label><input name="end" type="date" required></div><div><label>Status</label><select name="status"><option value="quote">Quote (holds nothing)</option><option value="confirmed">Confirmed</option><option value="dispatched">Dispatched</option><option value="returned">Returned</option><option value="cancelled">Cancelled</option></select></div><div><label>Service buffer days</label><input name="bufferDays" type="number" min="0" value="0"></div></div>
+<h3>Items</h3><div id="lines"></div><button type="button" id="addLine" class="small">+ Item</button>
+<div class="row"><div><label>Transport</label><input name="transport" type="number" min="0" value="0"></div><div><label>Discount</label><input name="discount" type="number" min="0" value="0"></div></div>
+<div id="check" style="margin-top:10px"></div>
+<div class="row" style="margin-top:12px"><button value="cancel" formnovalidate class="auto">Cancel</button><span></span><button value="ok" id="bSave" class="auto primary">Save booking</button></div></form></dialog>
+<dialog id="invDlg" style="max-width:760px"><div id="inv"></div><div class="row noprint"><button onclick="print()" class="auto">Print / PDF</button><span></span><button onclick="this.closest('dialog').close()" class="auto">Close</button></div></dialog>
+<footer class="foot">Data stays in this browser. Back up from Data.</footer>
+<script type="module" src="app.js"></script></body></html>
